@@ -5,6 +5,9 @@ require("dotenv").config();
 
 const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
+const repositoryRoutes = require("./routes/repositoryRoutes.js");
+const repositoryFilesRoutes = require("./routes/repositoryFilesRoutes.js");
+
 
 const app = express();
 
@@ -19,6 +22,8 @@ app.use(cors({
 
 // Routes
 app.use("/api/auth", authRoutes);
+app.use("/api/repositories", repositoryRoutes);
+app.use("/api/repository-files", repositoryFilesRoutes);
 
 app.get("/", (req, res) => {
     res.send("CodeBase AI Backend Running");
