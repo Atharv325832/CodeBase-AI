@@ -31,8 +31,12 @@ const fetchRepositoryFiles = async (req, res) => {
         );
 
         if (!treeResponse.ok) {
+            const errorDetails = await treeResponse.text();
+
             return res.status(502).json({
                 message: "Unable to fetch repository tree from GitHub",
+                githubStatus: treeResponse.status,
+                githubError: errorDetails,
             });
         }
 
@@ -153,9 +157,10 @@ const fetchRepositoryFiles = async (req, res) => {
         });
 
     } catch (error) {
+        console.error("Fetch Repository Files Error:", error);
 
         return res.status(500).json({
-            message: error.message,
+            message: error.message || "Unable to fetch repository files",
         });
     }
 };
